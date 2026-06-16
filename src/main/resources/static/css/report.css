@@ -1,0 +1,431 @@
+/* ============================
+   REPORT.CSS - PART 1
+============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    color:#2d3436;
+}
+
+/* =========================
+PAGE
+========================== */
+
+.page{
+    width:210mm;
+    min-height:297mm;
+    margin:auto;
+    background:#fff;
+    page-break-after:always;
+    overflow:hidden;
+}
+
+/* =========================
+HEADER
+========================== */
+
+.cover-header{
+
+    height:420px;
+
+    background:
+            linear-gradient(
+                    135deg,
+                    #003366,
+                    #0056b3,
+                    #0080ff);
+
+    position:relative;
+
+}
+
+.overlay{
+
+    background:rgba(0,0,0,.18);
+
+    height:100%;
+
+    padding-top:70px;
+
+}
+
+.cover-header h1{
+
+    font-size:58px;
+
+    font-weight:800;
+
+}
+
+.cover-header p{
+
+    font-size:20px;
+
+    line-height:35px;
+
+}
+
+/* =========================
+LOGO
+========================== */
+
+.logo-circle{
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    box-shadow:
+
+            0 15px 45px rgba(0,0,0,.25);
+
+}
+
+.logo-circle i{
+
+    font-size:100px;
+
+    color:#0d6efd;
+
+}
+
+/* =========================
+KPI CARDS
+========================== */
+
+.card{
+
+    border-radius:25px;
+
+}
+
+.revenue-card{
+
+    background:
+            linear-gradient(
+                    135deg,
+                    #00b09b,
+                    #96c93d);
+
+    color:white;
+
+}
+
+.customer-card{
+
+    background:
+            linear-gradient(
+                    135deg,
+                    #4776E6,
+                    #8E54E9);
+
+    color:white;
+
+}
+
+.profit-card{
+
+    background:
+            linear-gradient(
+                    135deg,
+                    #ff9966,
+                    #ff5e62);
+
+    color:white;
+
+}
+
+.card-body{
+
+    padding:35px;
+
+}
+
+.card-body h1{
+
+    font-size:52px;
+
+    font-weight:700;
+
+}
+
+.card-body h6{
+
+    font-size:18px;
+
+    letter-spacing:1px;
+
+    margin-bottom:15px;
+
+}
+
+.card i{
+
+    opacity:.30;
+
+}
+
+.progress{
+
+    height:10px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.25);
+
+}
+
+.progress-bar{
+
+    border-radius:20px;
+
+}
+
+/* =========================
+SUMMARY CARD
+========================== */
+
+.card-header{
+
+    padding:22px;
+
+    border-radius:25px 25px 0 0 !important;
+
+}
+
+.card-header h3{
+
+    font-weight:700;
+
+}
+
+.card-body p{
+
+    font-size:18px;
+
+    line-height:34px;
+
+    color:#555;
+
+}
+
+/* =========================
+MINI BOXES
+========================== */
+
+.mini-box{
+
+    padding:30px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    color:white;
+
+    box-shadow:
+
+            0 12px 30px rgba(0,0,0,.20);
+
+    transition:.4s;
+
+}
+
+.mini-box:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.mini-box h5{
+
+    font-size:20px;
+
+    margin-bottom:18px;
+
+}
+
+.mini-box h2{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+/* =========================
+PAGE TITLE
+========================== */
+
+.page-title{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    color:#003366;
+
+    margin-top:50px;
+
+    margin-bottom:50px;
+
+    border-left:8px solid #0d6efd;
+
+    padding-left:20px;
+
+}
+
+/* =========================
+TABLE
+========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:30px;
+
+}
+
+thead{
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+th{
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+td{
+
+    padding:18px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#f5f7ff;
+
+}
+
+/* =========================
+PRINT
+========================== */
+
+@page{
+
+    size:A4;
+
+    margin:0;
+
+}
+
+@media print{
+
+    body{
+
+        background:white;
+
+    }
+
+    .page{
+
+        margin:0;
+
+        box-shadow:none;
+
+    }
+
+}
+.report-card{
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    position:relative;
+    overflow:hidden;
+}
+
+.report-card h1{
+    font-size:48px;
+    font-weight:700;
+}
+
+.report-card h5{
+    margin-bottom:15px;
+}
+
+.report-card .icon{
+    position:absolute;
+    right:30px;
+    top:25px;
+    font-size:55px;
+    opacity:.25;
+}
+
+.summary-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.summary-header{
+    background:#0d6efd;
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    padding:20px;
+}
+
+.summary-body{
+    padding:35px;
+}
+
+.mini-card{
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.mini-card h2{
+    margin-top:10px;
+    font-size:34px;
+}
