@@ -2,75 +2,75 @@ package com.reportGenerator.reportGenerator.controller;
 
 import com.reportGenerator.reportGenerator.dto.ReportDto;
 import com.reportGenerator.reportGenerator.service.PdfService;
+import com.reportGenerator.reportGenerator.service.ReportService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
+@RequestMapping("/report")
 public class ReportController {
 
     private final PdfService pdfService;
+    private final ReportService reportService;
 
-    public ReportController(PdfService pdfService) {
+    public ReportController(PdfService pdfService,
+                            ReportService reportService) {
+
         this.pdfService = pdfService;
+        this.reportService = reportService;
     }
 
-    @GetMapping("/report/view")
+    @GetMapping("/dashboard")
+    public String dashboard(
+            @RequestParam Long id,
+            Model model) throws Exception {
+
+        ReportDto report = reportService.getReport(id);
+
+        model.addAttribute("report", report);
+
+        return "dashboard";
+    }
+
+    @GetMapping("/view")
     public String reportView(
-            @RequestParam(defaultValue = "18") int revenue,
-            @RequestParam(defaultValue = "25") int customer,
-            @RequestParam(defaultValue = "12") int profit,
+            @RequestParam Long id,
             Model model) {
 
-        ReportDto report = new ReportDto();
-
-        report.setCompanyName("ABC Technologies Pvt Ltd");
-        report.setReportTitle("Corporate Performance Dashboard");
-        report.setGeneratedDate("15 June 2026");
-
-        report.setSummary(
-                "Revenue increased significantly compared to last quarter. "
-                        + "Customer acquisition improved while maintaining healthy profit margins."
-        );
-
-        report.setRevenueGrowth(revenue);
-        report.setCustomerGrowth(customer);
-        report.setProfitMargin(profit);
-
-        report.setTotalRevenue("$12.8 Million");
-        report.setTotalOrders(24580);
-        report.setTotalCustomers(18240);
-        report.setTotalEmployees(580);
-        report.setTotalBranches(32);
+        ReportDto report = reportService.getReport(id);
 
         model.addAttribute("report", report);
 
         return "report";
     }
 
+    @GetMapping("/json")
+    @ResponseBody
+    public ReportDto getJson(@RequestParam Long id) {
+
+        return reportService.getReport(id);
+
+    }
+
     @GetMapping("/download-pdf")
     public ResponseEntity<byte[]> downloadPdf(
-            @RequestParam(defaultValue = "18") int revenue,
-            @RequestParam(defaultValue = "25") int customer,
-            @RequestParam(defaultValue = "12") int profit
-    ) throws Exception {
+            @RequestParam Long id) throws Exception {
 
-        String url = "http://localhost:8080/report/view"
-                + "?revenue=" + revenue
-                + "&customer=" + customer
-                + "&profit=" + profit;
+        String url = String.format(
+                "http://localhost:8080/report/view?id=%d",
+                id
+        );
 
         byte[] pdf = pdfService.generatePdf(url);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=CorporateBusinessReport.pdf")
+                        "attachment; filename=BusinessReport.pdf")
                 .contentType(MediaType.APPLICATION_PDF)
-                .contentLength(pdf.length)
                 .body(pdf);
     }
 }

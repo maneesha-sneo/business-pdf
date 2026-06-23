@@ -398,17 +398,17 @@ PRINT
 }
 
 .summary-card{
-    background:#fff;
+    background: #ffffff;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 10px 25px rgba(0,0,0,.1);
 }
 
 .summary-header{
-    background:#0d6efd;
+    background: #0dfda1;
     color:white;
     font-size:30px;
-    font-weight:700;
+    font-weight:70;
     padding:20px;
 }
 
